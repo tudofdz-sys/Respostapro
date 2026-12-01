@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RespostaPro — Responda reclamações em 10 segundos</title>
+<style>
+  :root{
+    --bg:#0b0d12; --card:#141824; --card2:#1a2030; --line:#26304a;
+    --txt:#e8ecf5; --mut:#8b96ad; --acc:#4f8cff; --acc2:#7c5cff;
+    --ok:#2ecc8f; --warn:#ffb454; --bad:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px}
+  header{text-align:center;margin-bottom:32px}
+  .logo{font-size:28px;font-weight:800;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tag{color:var(--mut);margin-top:6px;font-size:15px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+  label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+  textarea,input,select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font-size:15px;font-family:inherit;resize:vertical}
+  textarea:focus,input:focus,select:focus{outline:none;border-color:var(--acc)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:140px}
+  .tone{display:flex;gap:8px;flex-wrap:wrap}
+  .tone button{flex:1;min-width:90px;background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:10px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+  .tone button.on{border-color:var(--acc);background:rgba(79,140,255,.15)}
+  .go{width:100%;margin-top:20px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:none;padding:15px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
+  .go:disabled{opacity:.6;cursor:wait}
+  #out{display:none}
+  .outbox{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px;white-space:pre-wrap;font-size:15px;margin-top:12px}
+  .actions{display:flex;gap:10px;margin-top:12px}
+  .actions button{flex:1;background:transparent;border:1px solid var(--line);color:var(--txt);padding:10px;border-radius:10px;cursor:pointer;font-weight:600}
+  .badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:20px;background:rgba(46,204,143,.15);color:var(--ok);font-weight:700}
+  .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">RespostaPro</div>
+    <div class="tag">Responda reclamações com IA em 10 segundos — tom profissional, pronto pra copiar</div>
+  </header>
+
+  <div class="card">
+    <label>Nome do seu negócio</label>
+    <input id="biz" placeholder="Ex.: Pet Shop Amigo Fiel">
+
+    <label>O que o cliente reclamou</label>
+    <textarea id="complaint" rows="4" placeholder="Cole a reclamação aqui (Reclame Aqui, Google, WhatsApp...)"></textarea>
+
+    <div class="row">
+      <div>
+        <label>O que você fez / vai fazer</label>
+        <input id="action" placeholder="Ex.: reembolso em até 48h + brinde na próxima compra">
+      </div>
+      <div>
+        <label>Canal</label>
+        <select id="channel">
+          <option>Reclame Aqui</option>
+          <option>Google Reviews</option>
+          <option>WhatsApp</option>
+          <option>E-mail</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Tom da resposta</label>
+    <div class="tone" id="tone">
+      <button data-v="empatico" class="on">Empático</button>
+      <button data-v="formal">Formal</button>
+      <button data-v="direto">Direto</button>
+      <button data-v="caloroso">Caloroso</button>
+    </div>
+
+    <button class="go" id="go">Gerar resposta</button>
+  </div>
+
+  <div class="card" id="out">
+    <span class="badge">Pronto para enviar</span>
+    <div class="outbox" id="result"></div>
+    <div class="actions">
+      <button id="copy">Copiar</button>
+      <button id="regen">Gerar outra</button>
+    </div>
+  </div>
+
+  <div class="foot">Feito com IA · RespostaPro</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
